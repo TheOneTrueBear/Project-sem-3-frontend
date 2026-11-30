@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking zealand</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link href="NavBar.css" rel="stylesheet"></link>
+    <link href="style.css" rel="stylesheet"></link>
+</head>
+
+<div id="app">
+    <nav>
+        <NavBar></NavBar>
+    </nav>
+    <body>
+        <main>
+            <div id="hero-container">
+                <div id="hc-c-left">
+                    <h2>P-plads overview</h2>
+                    <div id="overview-scetch">
+                        <div class="spot">Spot B</div>
+                        <div class="spot">Spot A</div>
+                        <div class="spot road">Vej</div>
+                        <div class="spot">Spot C</div>
+                        <div class="spot">Zealand</div>
+                        <div class="spot road">Vej</div>
+                        <div class="spot">Zealand Zoo</div>
+                        <div class="spot">Spot D</div>
+                        <div class="spot road">Vej</div>
+                    </div>
+                </div>
+                <div id="hc-c-right">
+                    <div id="anbefalet-container">
+                        <h2>Anbefalet parkeringsplads</h2>
+                        <p id="anbefalet-p" >{{ recommendedParking?.name.toUpperCase() }}</p>
+                    </div>
+                    <div id="table-container">
+                        <h2>Table overview</h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Parkerings plads</th>
+                                    <th>Procent available</th>
+                                    <th>Ledige pladser</th>
+                                    <th>Komplet antal pladser</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    <tr v-for="p in parkeringspladser">
+                        <td>{{ p.name }}</td>
+                        <td>{{ (p.availableSpaces / p.capacity) * 100 }}%</td>
+                        <td>{{ p.availableSpaces }}</td>
+                        <td>{{ p.capacity }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="Components/NavBar.js"></script>
+<script src="main.js"></script>
+</main>
+
+<script>app.mount("#app")</script>
+
+</body>
+</html>
