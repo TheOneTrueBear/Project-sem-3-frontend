@@ -1,31 +1,41 @@
+const baseURL = "https://localhost:7200/api/ParkingSpot";
+
 const app = Vue.createApp({
     data() {
         return {
-           parkeringspladser:([
-  { id: 1, name: 'a', capacity: 40, availableSpaces: 30 },
-  { id: 2, name: 'b', capacity: 25, availableSpaces: 25 },
-  {
-    id: 3,
-    name: 'c',
-    capacity: 20,
-    availableSpaces: 18,
-            },
-        ])
-    }
-},
-    computed:{
-recommendedParking() {
-  let best = null
-  for (var p of this.parkeringspladser) {
-    if (!best || p.availableSpaces / p.capacity > best.availableSpaces / best.capacity) {
-      best = p
-    }
-  }
-  return best
+            parkeringspladser: []
+        }
+    },
+
+    // Henter parkeringspladser når siden åbnes, og derefter hvert 5. sekund
+    mounted() {
+        this.getAllParkingSpots();
+        setInterval(this.getAllParkingSpots, 5000);
+    },
+
+    methods: {
+        // GET ALL
+        async getAllParkingSpots() {
+            try {
+                const response = await axios.get(baseURL);
+
+                this.parkeringspladser = response.data;
+
+            } catch (ex) {
+                alert(ex.message);
+            }
+        }
+    },
+
+    computed: {
+        recommendedParking() {
+            let best = null
+            for (var p of this.parkeringspladser) {
+                if (!best || p.availableSpots / p.capacity > best.availableSpots / best.capacity) {
+                    best = p
+                }
+            }
+            return best
         }
     }
 })
-
-
-
-

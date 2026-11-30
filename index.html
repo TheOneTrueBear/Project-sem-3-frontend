@@ -5,15 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parking zealand</title>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-    <link href="NavBar.css" rel="stylesheet"></link>
-    <link href="style.css" rel="stylesheet"></link>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.js"></script>
+    <link href="NavBar.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
 </head>
 
-<div id="app">
-    <nav>
-        <NavBar></NavBar>
-    </nav>
-    <body>
+<body>
+    <div id="app">
+        <nav>
+            <nav-bar></nav-bar>
+        </nav>
+
         <main>
             <div id="hero-container">
                 <div id="hc-c-left">
@@ -30,11 +32,13 @@
                         <div class="spot road">Vej</div>
                     </div>
                 </div>
+
                 <div id="hc-c-right">
                     <div id="anbefalet-container">
                         <h2>Anbefalet parkeringsplads</h2>
-                        <p id="anbefalet-p" >{{ recommendedParking?.name.toUpperCase() }}</p>
+                        <p id="anbefalet-p">{{ recommendedParking?.zone.toUpperCase() }}</p>
                     </div>
+
                     <div id="table-container">
                         <h2>Table overview</h2>
                         <table>
@@ -47,23 +51,22 @@
                                 </tr>
                             </thead>
                             <tbody>
-                    <tr v-for="p in parkeringspladser">
-                        <td>{{ p.name }}</td>
-                        <td>{{ (p.availableSpaces / p.capacity) * 100 }}%</td>
-                        <td>{{ p.availableSpaces }}</td>
-                        <td>{{ p.capacity }}</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+                                <tr v-for="p in parkeringspladser" :key="p.id">
+                                    <td>{{ p.zone }}</td>
+                                    <td>{{ Math.round((p.availableSpots / p.capacity) * 100) }}%</td>
+                                    <td>{{ p.availableSpots }}</td>
+                                    <td>{{ p.capacity }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
     </div>
-</div>
 
-<script src="Components/NavBar.js"></script>
-<script src="main.js"></script>
-</main>
-
-<script>app.mount("#app")</script>
-
+    <script src="Components/NavBar.js"></script>
+    <script src="main.js"></script>
+    <script>app.mount("#app")</script>
 </body>
 </html>
