@@ -1,4 +1,4 @@
-const baseURL = "https://localhost:7200/api/ParkingSpot";
+const baseURL = "https://sem3-backend-ghgzb0d0cec4hwfx.norwayeast-01.azurewebsites.net/api/ParkingSpot";
 
 const app = Vue.createApp({
     data() {
