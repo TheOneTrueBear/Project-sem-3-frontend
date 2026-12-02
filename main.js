@@ -10,7 +10,7 @@ const app = Vue.createApp({
     // Henter parkeringspladser når siden åbnes, og derefter hvert 5. sekund
     mounted() {
         this.getAllParkingSpots();
-        setInterval(this.getAllParkingSpots, 5000);
+        setInterval(this.getAllParkingSpots, 1000);
     },
 
     methods: {
