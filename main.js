@@ -36,43 +36,43 @@ const app = Vue.createApp({
         switch (p.zone) {
           case "A":
             if (p.availableSpots / p.capacity > 0.95) {
-              this.spotAColor = "red";
+              this.spotAColor = "green";
               break;
-            } else if (p.availableSpots / p.capacity > 0.75) {
+            } else if (p.availableSpots / p.capacity >= 0.5) {
               this.spotAColor = "yellow";
               break;
             }
-            this.spotAColor = "green";
+            this.spotAColor = "red";
             break;
           case "B":
             if (p.availableSpots / p.capacity > 0.95) {
-              this.spotBColor = "red";
+              this.spotBColor = "green";
               break;
-            } else if (p.availableSpots / p.capacity > 0.75) {
+            } else if (p.availableSpots / p.capacity >= 0.5) {
               this.spotBColor = "yellow";
               break;
             }
-            this.spotBColor = "green";
+            this.spotBColor = "red";
             break;
           case "C":
             if (p.availableSpots / p.capacity > 0.95) {
-              this.spotCColor = "red";
+              this.spotCColor = "green";
               break;
-            } else if (p.availableSpots / p.capacity > 0.75) {
+            } else if (p.availableSpots / p.capacity >= 0.5) {
               this.spotCColor = "yellow";
               break;
             }
-            this.spotCColor = "green";
+            this.spotCColor = "red";
             break;
           case "D": {
             if (p.availableSpots / p.capacity > 0.95) {
-              this.spotDColor = "red";
+              this.spotDColor = "green";
               break;
-            } else if (p.availableSpots / p.capacity > 0.75) {
+            } else if (p.availableSpots / p.capacity >= 0.5) {
               this.spotDColor = "yellow";
               break;
             }
-            this.spotDColor = "green";
+            this.spotDColor = "red";
             break;
           }
         }
