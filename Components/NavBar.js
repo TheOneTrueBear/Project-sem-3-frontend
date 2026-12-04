@@ -1,7 +1,11 @@
-app.component('NavBar', {
-    template:
-    /*html*/
-    `<nav>
+export default {
+  data() {
+    return {
+      count: 0,
+    };
+  },
+  template: `
+  <nav>
     <a href="index.html">
       <img src="logoImage" alt="" id="logo-img" />
     <a>
@@ -13,5 +17,5 @@ app.component('NavBar', {
       </div>
     </div>
   </nav>
-`
-})
+  `,
+};

@@ -1,9 +1,9 @@
 /* ---------- ZpotOn tema ---------- */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
 
 :root {
-  --yellow: #fdf27f;   /* logoets gule */
-  --black: #111111;    /* logoets sorte */
+  --yellow: #fdf27f; /* logoets gule */
+  --black: #111111; /* logoets sorte */
   --white: #ffffff;
   --grey: #f6f6f2;
   --muted: #6b6b6b;
@@ -15,7 +15,7 @@
 
 body {
   margin: 0;
-  font-family: 'Outfit', system-ui, sans-serif;
+  font-family: "Outfit", system-ui, sans-serif;
   background: var(--yellow);
   color: var(--black);
 }
@@ -63,7 +63,7 @@ h2 {
   height: 100%;
   width: 100%;
   min-height: 80px;
-  content: '';
+  content: "";
   color: var(--white);
   background: var(--black);
   display: flex;
@@ -203,4 +203,15 @@ tbody td:first-child {
 #logo-img {
   height: 100px;
   width: auto;
+}
+
+/* ---------- Logo ---------- */
+.green {
+  background: #2e7d4f;
+}
+.yellow {
+  background: #f2a71b;
+}
+.red {
+  background: #c8412f;
 }
